@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Course · The English Crypt</title>
+<meta name="description" content="Interactive English course: vocabulary, reading, listening, grammar and a final project.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">&#9776; Menu</button>
+    <a class="brand" href="index.html"><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M50 11 53 4 55 12C64 8 82 6 98 14 92 17 91 22 89 28 85 24 81 25 77 31 73 26 67 27 63 34 59 30 57 31 55 38L50 47 45 38C43 31 41 30 37 34 33 27 27 26 23 31 19 25 15 24 11 28 9 22 8 17 2 14 18 6 36 8 45 12L47 4Z"/></svg>The English <span>Crypt</span></a>
+    <span class="spacer"></span>
+    <span class="rank" id="rank" aria-hidden="true"></span>
+    <span class="pct" id="pct" aria-hidden="true">0%</span>
+    <button class="btn" id="open-gloss" type="button">📖 Glossary</button>
+    <button class="btn icon-btn" id="fr-btn" type="button" aria-pressed="true" title="Show / hide the help in French">🇫🇷</button>
+    <button class="btn icon-btn" id="theme-btn" type="button" aria-label="Switch theme">☀️</button>
+  </div>
+  <div class="bar" id="bar" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+</header>
+<div class="layout" id="layout">
+  <nav class="toc" id="toc" aria-label="Course sections">
+    <h2>Course sections</h2>
+    <ol id="toc-list"></ol>
+    <div class="score-box" id="score" aria-live="polite"></div>
+    <div class="tools">
+      <button class="btn primary" id="dl-btn" type="button">⬇ Download my answers</button>
+      <button class="btn danger ghost" id="reset-btn" type="button">Reset course</button>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <noscript><div class="item"><strong>JavaScript is required.</strong> Please enable JavaScript to use this course.</div></noscript>
+  </main>
+</div>
+<dialog id="gloss" class="drawer" aria-labelledby="gl-title">
+  <div class="dlg">
+    <div class="gl-head"><h2 id="gl-title">Glossary</h2><button class="btn" id="close-gloss" type="button">Close &#10005;</button></div>
+    <div class="gl-tools"><input type="search" id="gl-q" placeholder="Search a word (English or French)" aria-label="Search a term" autocomplete="off"><span class="counter" id="gl-count" aria-live="polite"></span></div>
+    <dl class="gl-list" id="gl-list"></dl>
+  </div>
+</dialog>
+<dialog id="reset-dlg" aria-labelledby="reset-t">
+  <div class="dlg">
+    <h2 id="reset-t">Reset this course?</h2>
+    <p>All your answers and your progress in this course will be erased from this browser. This cannot be undone. Download your answers first if you want to keep them.</p>
+    <div class="actions"><button class="btn danger" id="reset-yes" type="button">Yes, erase everything</button><button class="btn" id="reset-no" type="button">Cancel</button></div>
+  </div>
+</dialog>
+<footer class="site"><a href="index.html">← All courses</a> · <a href="privacy.html">Privacy / Confidentialité</a></footer>
+<script src="courses/index.js"></script>
+<script>
+(function () {
+  var id = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+  function fail(msg) { document.getElementById("main").innerHTML = '<div class="item"><strong>' + msg + '</strong><p><a href="index.html">← Back to the course list</a></p></div>'; }
+  if (!/^[a-z0-9-]+$/.test(id)) { fail("Course not found."); return; }
+  var s = document.createElement("script");
+  s.src = "courses/" + id + ".js";
+  s.onload = function () { var a = document.createElement("script"); a.src = "js/app.js"; document.body.appendChild(a); };
+  s.onerror = function () { fail("Course not found."); };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

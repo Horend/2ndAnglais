@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>The English Crypt · Interactive English courses</title>
+<meta name="description" content="Interactive English courses for lycée students: vocabulary, reading, listening, grammar and a final project. No account, answers saved on your device.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/common.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M50 11 53 4 55 12C64 8 82 6 98 14 92 17 91 22 89 28 85 24 81 25 77 31 73 26 67 27 63 34 59 30 57 31 55 38L50 47 45 38C43 31 41 30 37 34 33 27 27 26 23 31 19 25 15 24 11 28 9 22 8 17 2 14 18 6 36 8 45 12L47 4Z"/></svg>The English <span>Crypt</span></a>
+    <span class="spacer"></span>
+    <button class="btn icon-btn" id="fr-btn" type="button" aria-pressed="true" title="Show / hide the help in French">🇫🇷</button>
+    <button class="btn icon-btn" id="theme-btn" type="button" aria-label="Switch theme">☀️</button>
+  </div>
+</header>
+<div class="layout single">
+  <main id="main" tabindex="-1">
+    <section class="hero" id="hero">
+      <p class="kicker">English · Seconde · Self-study</p>
+      <h1>Enter the Crypt.<br>Learn English by night.</h1>
+      <p>Interactive courses to work at your own pace: vocabulary, reading, listening, grammar, then a creative final project.</p>
+      <p class="frhelp">🇫🇷 Des cours interactifs à faire à ton rythme : vocabulaire, lecture, écoute, grammaire, puis un projet final créatif.</p>
+      <div class="meta"><span class="pill">Levels A2 → B1+</span><span class="pill">Phone, tablet and computer</span><span class="pill">No account needed</span></div>
+    </section>
+    <section aria-labelledby="how-h">
+      <h2 id="how-h">How every course works</h2>
+      <div class="steps4">
+        <div><b>1 · Discover</b>Meet the words and the topic.</div>
+        <div><b>2 · Understand</b>Read, watch and answer questions.</div>
+        <div><b>3 · Practise</b>Train grammar and vocabulary with instant feedback.</div>
+        <div><b>4 · Create</b>Use what you learnt in a final project.</div>
+      </div>
+    </section>
+    <h2>Courses</h2>
+    <div class="cards-home" id="cards"></div>
+    <section class="item">
+      <h3>Before you start</h3>
+      <ul class="clean">
+        <li>Follow the sections in order. Use the <strong>Glossary</strong> for definitions and French translations.</li>
+        <li>Your answers are saved <strong>only in your browser</strong>. No account, no cookies, nothing sent to a server.</li>
+        <li>At the end, press <strong>Download my answers</strong> and send the file to your teacher.</li>
+        <li>If you change device or browser, your progress does not follow you: download your answers first.</li>
+      </ul>
+      <p class="frhelp counter">🇫🇷 Tes réponses restent uniquement dans ton navigateur. Si tu changes d'appareil, télécharge d'abord tes réponses.</p>
+    </section>
+  </main>
+</div>
+<footer class="site">Interactive courses based on the teacher's own teaching material. <a href="privacy.html">Privacy / Confidentialité</a></footer>
+<script src="courses/index.js"></script>
+<script>
+(function () {
+  document.getElementById("hero").insertAdjacentHTML("afterbegin", Crypt.heroDecor());
+  var th = document.getElementById("theme-btn"), fr = document.getElementById("fr-btn");
+  function paint() { th.textContent = Crypt.prefs.theme === "night" ? "☀️" : "🌙"; fr.setAttribute("aria-pressed", Crypt.prefs.fr ? "true" : "false"); }
+  th.onclick = function () { Crypt.toggleTheme(); paint(); }; fr.onclick = function () { Crypt.toggleFr(); paint(); }; paint();
+  var box = document.getElementById("cards");
+  (window.COURSES || []).forEach(function (c) {
+    var a = document.createElement("a");
+    a.className = "course-card"; a.href = "course.html?c=" + encodeURIComponent(c.id); a.style.setProperty("--c", c.color || "#c4162a");
+    var k = document.createElement("p"); k.className = "counter"; k.textContent = c.kicker;
+    var h = document.createElement("h2"); h.textContent = c.title;
+    var t = document.createElement("p"); t.textContent = c.teaser;
+    var s = document.createElement("p"); s.className = "counter"; s.textContent = "Skills: " + c.skills;
+    var m = document.createElement("p"); m.className = "meta";
+    ["Level " + c.level, c.duration].forEach(function (x) { var sp = document.createElement("span"); sp.className = "pill"; sp.style.cssText = "color:var(--ink);border-color:var(--line);background:var(--card2)"; sp.textContent = x; m.appendChild(sp); });
+    var bar = document.createElement("div"); bar.className = "mini-bar"; bar.setAttribute("aria-hidden", "true"); bar.appendChild(document.createElement("span"));
+    var pt = document.createElement("p"); pt.className = "counter"; pt.textContent = "Not started";
+    var go = document.createElement("span"); go.className = "go"; go.textContent = "Open the course →";
+    [k, h, t, s, m, bar, pt, go].forEach(function (x) { a.appendChild(x); });
+    try {
+      var raw = localStorage.getItem("crypt.v1." + c.id + ".sum");
+      if (raw) { var sm = JSON.parse(raw); bar.firstChild.style.width = sm.pct + "%"; pt.textContent = sm.pct + "% complete" + (sm.max ? " · score " + sm.got + "/" + sm.max : ""); }
+    } catch (e) { /* storage unavailable */ }
+    box.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
